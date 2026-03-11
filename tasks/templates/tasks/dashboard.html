@@ -1,0 +1,85 @@
+{% load static %}
+<img src="{% static 'images/s.jpeg' %}" width="100">
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+<div class="container">
+
+<h1>🌼 My Todo List</h1>
+<form method="POST">
+{% csrf_token %}
+
+<input name="title" placeholder="Add task">
+
+<select name="priority">
+<option value="low">🌱</option>
+<option value="medium">⭐</option>
+<option value="high">🔥</option>
+{% for task in tasks %}
+
+<div class="task">
+
+<span>
+
+{% if task.priority == "high" %}
+🔥
+{% elif task.priority == "medium" %}
+⭐
+{% else %}
+🌱
+{% endif %}
+
+{{task.title}}
+
+</span>
+
+<div>
+<a href="/complete/{{task.id}}">✔</a>
+<a href="/delete/{{task.id}}">🗑</a>
+</div>
+
+</div>
+
+{% endfor %}
+</select>
+
+<button>Add</button>
+
+</form>
+
+
+<h2>Tasks</h2>
+
+{% for task in tasks %}
+
+<div class="task">
+
+<span>{{task.title}}</span>
+
+<div>
+<a href="/complete/{{task.id}}">✔</a>
+<a href="/delete/{{task.id}}">🗑</a>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+
+{% if completed %}
+
+<h2>Completed</h2>
+
+{% for task in completed %}
+
+<div class="task completed">
+{{task.title}}
+<img src="{% static 'images/cat.png' %}" width="40">
+
+</div>
+
+{% endfor %}
+
+{% endif %}
+
+</div>
